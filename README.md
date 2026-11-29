@@ -197,6 +197,8 @@ For Linux/macOS:
 7. In the aftermath, there are displayed individual trial times and average performance results.
 
 ## Expected Output based on 10 trials:
+- It's okay if the milseconds arn't the same as what the output below presents
+- it's expected to vary (especially when testing in an older labtop...which is where the first output comes from)
 ```
 Files collected from dataset: 104611
 
@@ -266,6 +268,80 @@ Average Btree insertion: 486.346ms
 Average hashmap insertion: 148.282ms
 Unique file sizes: 80932
 All correctness checks passed.
+```
+- The output below comes from a desktop that was build from the ground up nearly 3 years ago, meaning faster runtime
+```
+Files collected from dataset: 104611
+
+Trial 1
+B-tree insertion: 249.927ms
+Hashmap insertion: 57.1413ms
+Btree valid: 1
+Groups match: 1
+
+Trial 2
+B-tree insertion: 249.335ms
+Hashmap insertion: 52.3972ms
+Btree valid: 1
+Groups match: 1
+
+Trial 3
+B-tree insertion: 254.607ms
+Hashmap insertion: 71.3347ms
+Btree valid: 1
+Groups match: 1
+
+Trial 4
+B-tree insertion: 222.852ms
+Hashmap insertion: 51.0897ms
+Btree valid: 1
+Groups match: 1
+
+Trial 5
+B-tree insertion: 225.678ms
+Hashmap insertion: 58.4809ms
+Btree valid: 1
+Groups match: 1
+
+Trial 6
+B-tree insertion: 233.817ms
+Hashmap insertion: 53.9765ms
+Btree valid: 1
+Groups match: 1
+
+Trial 7
+B-tree insertion: 219.771ms
+Hashmap insertion: 51.7446ms
+Btree valid: 1
+Groups match: 1
+
+Trial 8
+B-tree insertion: 219.114ms
+Hashmap insertion: 51.7754ms
+Btree valid: 1
+Groups match: 1
+
+Trial 9
+B-tree insertion: 223.375ms
+Hashmap insertion: 51.0717ms
+Btree valid: 1
+Groups match: 1
+
+Trial 10
+B-tree insertion: 216.685ms
+Hashmap insertion: 52.3854ms
+Btree valid: 1
+Groups match: 1
+
+-----AVERAGE RESULTS------
+Files processed: 104611
+Average Btree insertion: 231.516ms
+Average hashmap insertion: 55.1397ms
+Unique file sizes: 80932
+All correctness checks passed.
+
+Process finished with exit code 0
+
 ```
 
 
