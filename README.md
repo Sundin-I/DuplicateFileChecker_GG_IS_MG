@@ -172,21 +172,20 @@ B-tree valid: 1
   
 ## Performance Benchmark
 The newly committed file "performanceComparison.cpp," effectively compares the insertion and grouping performance of Isabelle's Btree and Gabriel's hashmap. Note: Both data structures would be using the safe 100K dataset.
-- Note from Isabelle: I'm currently redoing the file so that has the correct spelling
 
 ### To Complie:
 From the project's root directory, open a run a terminal and run:
 ```
-g++ -std=c++17 -O2 src/performanceComparision.cpp src/Btree_draft.cpp -o performanceComparision
+g++ -std=c++17 -O2 src/performanceComparison.cpp src/Btree_draft.cpp -o performanceComparison
 ```
 ### To Run:
 For Windows run the following executable:
 ```
-performanceComparision
+performanceComparison
 ```
 For Linux/macOS:
 ```
-./performanceComparision
+./performanceComparison
 ```
 ### The program's overall tasks:
 1. Collects file sizes + paths
