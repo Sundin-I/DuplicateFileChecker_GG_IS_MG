@@ -171,7 +171,8 @@ B-tree valid: 1
 
   
 ## Performance Benchmark
-The newly committed file "performanceComparision.cpp," effectively compares the insertion and grouping performance of Isabelle's Btree and Gabriel's hashmap. Note: Both data structures would be using the safe 100K dataset.
+The newly committed file "performanceComparison.cpp," effectively compares the insertion and grouping performance of Isabelle's Btree and Gabriel's hashmap. Note: Both data structures would be using the safe 100K dataset.
+- Note from Isabelle: I'm currently redoing the file so that has the correct spelling
 
 ### To Complie:
 From the project's root directory, open a run a terminal and run:
