@@ -269,7 +269,7 @@ Average hashmap insertion: 148.282ms
 Unique file sizes: 80932
 All correctness checks passed.
 ```
-- The output below comes from a desktop that was build from the ground up nearly 3 years ago, meaning faster runtime
+- The output below comes from a desktop that was built from the ground up nearly 3 years ago, meaning faster runtime
 ```
 Files collected from dataset: 104611
 
