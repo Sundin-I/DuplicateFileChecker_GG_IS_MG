@@ -1,7 +1,3 @@
-//
-// Created by Hikari on 11/3/2026.
-//
-
 #include "Btree_draft.h"
 #include <iostream>
 #include <stdexcept>
