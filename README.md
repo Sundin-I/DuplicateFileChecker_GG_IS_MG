@@ -8,7 +8,7 @@
 ## Team GIMfinity:
 - Isabelle Sundin starting things off with the B tree implementation and created the performanceComparision().
 - Gabriel Goluch // Add here
-- Madasion Garrison// Add here
+- Madasin Garrison implementing the duplicate detection and reporting algorithm.
 
 
 ## Overview
@@ -65,7 +65,11 @@ Upon inserting the needed files, the Btree will check if the file size already e
 - searching individually: O(log N)
 - inserting N files individually: O(N log N), where N = number of unique file-size keys in the tree
 
-//TODO for Madasin: summarize your overall contribuions and explain how your part works
+## Duplicate Detection
+- Files are grouped by file size and extension so that only likely ches need further comparison.
+- Each candidate file is identified with the Fowler-Noll-Vo-1a 64-bit hashing. Hashes are calculated in 64 KB chunks, allowing large files to be checked without loading all of their contents into memory.
+- Files with the same hash in a candidate group are collected into confirmed duplicate sets. 
+- The final duplicate list is displayed as numbered groups with each matching file's path. The program also reports the number of duplicate groups, the number of matching duplicate files, and the estimated wasted storage in bytes.
 
 //TODO for Gabriel: summarize your overall contribuions and explain how your part works
 
