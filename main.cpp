@@ -179,7 +179,7 @@ int main(){
                     continue;
                 }
 
-                // 1. List the group with numbers so the user can pick a file to keep
+                // List the group with numbers so the user can pick a file to keep
                 cout << "\nDuplicate Group #" << chosenKey << " (" << group[0]->fileSize << " bytes each)" << endl;
                 for (size_t i = 0; i < group.size(); i++) {
                     cout << "   [" << i + 1 << "] " << group[i]->filePath << endl;
@@ -197,7 +197,7 @@ int main(){
                 }
                 File* keeper = group[keepChoice - 1];
 
-                // 2. Build the delete list, verifying each file byte-by-byte against the keeper
+                // Build the delete list, verifying each file byte-by-byte against the keeper
                 vector<File*> toDelete;
                 uintmax_t bytesToFree = 0;
                 for (File* filePtr : group) {
@@ -225,7 +225,7 @@ int main(){
                     cout << "   " << filePtr->filePath << endl;
                 }
 
-                // 3. Second input to confirm
+                // Second input to confirm
                 cout << "Type DELETE to confirm, anything else to cancel: ";
                 string confirm;
                 if (!(cin >> confirm)) {
@@ -237,7 +237,7 @@ int main(){
                     continue;
                 }
 
-                // 4. Delete only the duplicates and report what happened
+                // Delete only the duplicates and report what happened
                 size_t deletedCount = 0;
                 uintmax_t freedBytes = 0;
                 vector<File*> remaining;
@@ -268,7 +268,7 @@ int main(){
                 cout << "\nEnter another group number to delete from (or 0 to exit): ";
             }
 
-            // 5. Session summary
+            // Session summary
             cout << endl << "====DELETION SUMMARY====" << endl;
             cout << "Total files deleted: " << sessionDeletedCount << endl;
             cout << "Total space freed: " << sessionFreedBytes << " bytes" << endl;

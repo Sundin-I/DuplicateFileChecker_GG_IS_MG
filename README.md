@@ -66,10 +66,11 @@ Upon inserting the needed files, the Btree will check if the file size already e
 - inserting N files individually: O(N log N), where N = number of unique file-size keys in the tree
 
 ## Duplicate Detection
-- Files are grouped by file size and extension so that only likely ches need further comparison.
-- Each candidate file is identified with the Fowler-Noll-Vo-1a 64-bit hashing. Hashes are calculated in 64 KB chunks, allowing large files to be checked without loading all of their contents into memory.
-- Files with the same hash in a candidate group are collected into confirmed duplicate sets. 
-- The final duplicate list is displayed as numbered groups with each matching file's path. The program also reports the number of duplicate groups, the number of matching duplicate files, and the estimated wasted storage in bytes.
+- Files are grouped by file size and ext. so that only candidate files are processed further.
+- Each candidate file has the Fowler-Noll-Vo-1a hash calculated for the file. We only calculate this for the candidates because this is a timely calculation.
+- Files with the same hash as another in the candidate group are moved into a confirmed duplicate group.
+- The final duplicate list is displayed at the end of duplicate detection. All confirmed duplicate groups are listed with an id to be used during deletion.
+- After displaying the duplicates, the program also lists the number of duplicate groups, number of matching files, and the estimated wasted space in bytes.
 
 //TODO for Gabriel: summarize your overall contribuions and explain how your part works
 
