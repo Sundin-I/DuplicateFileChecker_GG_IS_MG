@@ -173,21 +173,20 @@ B-tree valid: 1
   
 ## Performance Benchmark
 The newly committed file "performanceComparison.cpp," effectively compares the insertion and grouping performance of Isabelle's Btree and Gabriel's hashmap. Note: Both data structures would be using the safe 100K dataset.
-- Note from Isabelle: I'm currently redoing the file so that has the correct spelling
 
 ### To Complie:
 From the project's root directory, open a run a terminal and run:
 ```
-g++ -std=c++17 -O2 src/performanceComparision.cpp src/Btree_draft.cpp -o performanceComparision
+g++ -std=c++17 -O2 src/performanceComparison.cpp src/Btree_draft.cpp -o performanceComparison
 ```
 ### To Run:
 For Windows run the following executable:
 ```
-performanceComparision
+performanceComparison
 ```
 For Linux/macOS:
 ```
-./performanceComparision
+./performanceComparison
 ```
 ### The program's overall tasks:
 1. Collects file sizes + paths
@@ -199,6 +198,8 @@ For Linux/macOS:
 7. In the aftermath, there are displayed individual trial times and average performance results.
 
 ## Expected Output based on 10 trials:
+- It's okay if the milseconds arn't the same as what the output below presents
+- it's expected to vary (especially when testing in an older labtop...which is where the first output comes from)
 ```
 Files collected from dataset: 104611
 
@@ -268,6 +269,80 @@ Average Btree insertion: 486.346ms
 Average hashmap insertion: 148.282ms
 Unique file sizes: 80932
 All correctness checks passed.
+```
+- The output below comes from a desktop that was built from the ground up nearly 3 years ago, meaning faster runtime
+```
+Files collected from dataset: 104611
+
+Trial 1
+B-tree insertion: 249.927ms
+Hashmap insertion: 57.1413ms
+Btree valid: 1
+Groups match: 1
+
+Trial 2
+B-tree insertion: 249.335ms
+Hashmap insertion: 52.3972ms
+Btree valid: 1
+Groups match: 1
+
+Trial 3
+B-tree insertion: 254.607ms
+Hashmap insertion: 71.3347ms
+Btree valid: 1
+Groups match: 1
+
+Trial 4
+B-tree insertion: 222.852ms
+Hashmap insertion: 51.0897ms
+Btree valid: 1
+Groups match: 1
+
+Trial 5
+B-tree insertion: 225.678ms
+Hashmap insertion: 58.4809ms
+Btree valid: 1
+Groups match: 1
+
+Trial 6
+B-tree insertion: 233.817ms
+Hashmap insertion: 53.9765ms
+Btree valid: 1
+Groups match: 1
+
+Trial 7
+B-tree insertion: 219.771ms
+Hashmap insertion: 51.7446ms
+Btree valid: 1
+Groups match: 1
+
+Trial 8
+B-tree insertion: 219.114ms
+Hashmap insertion: 51.7754ms
+Btree valid: 1
+Groups match: 1
+
+Trial 9
+B-tree insertion: 223.375ms
+Hashmap insertion: 51.0717ms
+Btree valid: 1
+Groups match: 1
+
+Trial 10
+B-tree insertion: 216.685ms
+Hashmap insertion: 52.3854ms
+Btree valid: 1
+Groups match: 1
+
+-----AVERAGE RESULTS------
+Files processed: 104611
+Average Btree insertion: 231.516ms
+Average hashmap insertion: 55.1397ms
+Unique file sizes: 80932
+All correctness checks passed.
+
+Process finished with exit code 0
+
 ```
 
 
