@@ -100,9 +100,9 @@ main.exe
 3. You shall be prompted with the following:
 ```
 Please enter the path to the dataset:
-\\user types here\\
+\\user types the file location of their chosen dataset\\
 ```
-
+- easy enough to find that through opening the properties of a single file from your dataset
 //TODO: Gabriel do me a favor and provide an explain on how to run your deletion workflow.
 
 
