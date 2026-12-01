@@ -7,7 +7,7 @@
 
 ## Team GIMfinity:
 - Isabelle Sundin starting things off with the B tree implementation and created the performanceComparision().
-- Gabriel Goluch // Add here
+- Gabriel Goluch implementing the FNV-1a content hashing and the duplicate deletion workflow.
 - Madasin Garrison implementing the duplicate detection and reporting algorithm.
 
 
@@ -72,7 +72,31 @@ Upon inserting the needed files, the Btree will check if the file size already e
 - The final duplicate list is displayed at the end of duplicate detection. All confirmed duplicate groups are listed with an id to be used during deletion.
 - After displaying the duplicates, the program also lists the number of duplicate groups, number of matching files, and the estimated wasted space in bytes.
 
-//TODO for Gabriel: summarize your overall contribuions and explain how your part works
+## Content Hashing & Deletion - implemented by Gabriel Goluch
+
+### FNV-1a Hashing (`computeHash()` in src/file.cpp)
+- Each candidate file is read in 64 KB chunks, so large files never have to fit in memory at once.
+- The hash starts at the FNV offset basis (14695981039346656037). For every byte, it XORs the byte into the hash, then multiplies by the FNV prime (1099511628211). XOR first, multiply second is what makes it the "1a" variant.
+- The result is stored in `contentHash` as a 16-character hex string.
+- If a file can't be opened or read, its hash stays empty and it's left out of matching instead of crashing the program.
+- We chose FNV-1a over SHA-256 because it's simple to implement and fast, and security isn't a concern when comparing local files.
+
+### Byte-by-byte Safety Check (`sameContent()` in src/file.cpp)
+- FNV-1a is fast but not collision-proof, so in rare cases two different files could share a hash.
+- Before anything is deleted, every file is compared byte by byte against the file being kept. Any file that doesn't match exactly is skipped, so a hash collision can never delete the wrong file.
+
+### Deletion Workflow (main.cpp)
+1. The user picks a duplicate group by its number (0 exits).
+2. The group's files are listed with numbers, and the user picks the one file to keep.
+3. The program verifies the other files with `sameContent()`, then lists what will be deleted with a file count and total bytes.
+4. The user must type `DELETE` exactly (case-sensitive). Anything else cancels and nothing is deleted.
+5. Each file is removed with `std::filesystem::remove`. Every deletion is printed, and any file that fails to delete is reported and stays in the group.
+6. The group is updated afterward, so the same files can't be deleted twice.
+7. On exit, a deletion summary shows the total files deleted, the space freed, and every deleted path.
+
+### Time Complexity
+- Hashing one file: O(S), where S = the file size in bytes. Hashing all candidates: O(M * S), where M = the number of candidate files.
+- Deleting from one group of k files: O(k * S) for the byte-by-byte checks, plus O(k^2) for building the delete list. k is usually very small, so the byte comparison dominates.
 
 ## To Run the overall program:
 - You'll need a C++17-compatible compiler(GCC/MinGW), C++ standard library and filesystem support, and a directory of files you want to scan in the first place.
@@ -103,9 +127,45 @@ Please enter the path to the dataset:
 \\user types the file location of their chosen dataset\\
 ```
 - easy enough to find that through opening the properties of a single file from your dataset
-//TODO: Gabriel do me a favor and provide an explain on how to run your deletion workflow.
 
+### Deleting Duplicates
+The 100K image dataset has no exact duplicates (0 groups in the expected output below), so to try deletion, make a test folder:
+1. Create a folder (for example `testpaths` in the repo root, which is already in `.gitignore`).
+2. Copy a few files into it, then select some and press Ctrl+C, Ctrl+V to make copies.
+3. Run the program and enter that folder's path.
+4. Pick a group, pick the file to keep, and type `DELETE` to confirm.
 
+**Always test on copies. Deleted files do not go to the Recycle Bin.**
+
+Group numbers and file order can change between runs, so use the numbers the program shows you.
+
+Example session:
+```
+Which duplicate group would you like to delete from? (Enter the group number or 0 to exit): 2
+
+Duplicate Group #2 (48213 bytes each)
+   [1] C:\Demo\testpaths\sunset - Copy.png
+   [2] C:\Demo\testpaths\sunset - Copy (2).png
+   [3] C:\Demo\testpaths\sunset.png
+Enter the number of the file to KEEP (0 to cancel): 3
+
+Keeping: C:\Demo\testpaths\sunset.png
+The following 2 file(s) will be deleted (96426 bytes):
+   C:\Demo\testpaths\sunset - Copy.png
+   C:\Demo\testpaths\sunset - Copy (2).png
+Type DELETE to confirm, anything else to cancel: DELETE
+   Deleted: C:\Demo\testpaths\sunset - Copy.png
+   Deleted: C:\Demo\testpaths\sunset - Copy (2).png
+Deleted 2 file(s), freed 96426 bytes.
+
+Enter another group number to delete from (or 0 to exit): 0
+
+====DELETION SUMMARY====
+Total files deleted: 2
+Total space freed: 96426 bytes
+   C:\Demo\testpaths\sunset - Copy.png
+   C:\Demo\testpaths\sunset - Copy (2).png
+```
 
 
 ## Main.cpp expected output when testing the 100K image dataset (the 100k-GenAI-Images-GPTKB from HuggingFace)
