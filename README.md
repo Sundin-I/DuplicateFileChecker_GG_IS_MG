@@ -237,7 +237,7 @@ The newly committed file "performanceComparison.cpp," effectively compares the i
 ### To Complie:
 From the project's root directory, open a run a terminal and run:
 ```
-g++ -std=c++17 -O2 src/performanceComparison.cpp src/Btree_draft.cpp -o performanceComparison
+g++ -std=c++17 -O2 performanceComparison.cpp src/Btree_draft.cpp -o performanceComparison
 ```
 ### To Run:
 For Windows run the following executable:
