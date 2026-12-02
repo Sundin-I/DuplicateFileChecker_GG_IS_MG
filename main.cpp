@@ -15,12 +15,12 @@ using namespace std;
 namespace fs = filesystem;
 
 int main(){
-	string pathInput;
-	cout << "Please enter the path to the dataset:" << endl;
-	getline(cin, pathInput);
+	string pathInput;//for the input from the user = the directory path of the dataset to be checked
+	cout << "Please enter the path to the dataset:" << endl; 
+	getline(cin, pathInput);//I almost used cin but i remember the idea that any space will stop any reading
 	fs::path dataset_path = fs::path(pathInput);
 
-	if (!fs::exists(dataset_path) || !fs::is_directory(dataset_path)) {
+	if (!fs::exists(dataset_path) || !fs::is_directory(dataset_path)) {//before anything, the dataset needs to pass the validation
         cerr << "Error: The provided path does not exist or is invalid." << endl;
         return 1;
     }
