@@ -13,11 +13,11 @@ using namespace std;
 namespace fs = filesystem;
 
 struct FileLexicon {
-  uintmax_t size_of_file;
-  string path_of_file;
+  uintmax_t size_of_file;//file size in bytes
+  string path_of_file; // file location
 };
 
-int main() {
+int main() {//just like the main, a string is created for the input(user provides file path of the dataset to be checked on). Afterwhich will be the validator(when passed, it continues)
 	string pathInput;
 	cout << "Please enter the path to the dataset:" << endl;
 	getline(cin, pathInput);
@@ -40,33 +40,33 @@ int main() {
       if (errorCode) {
         continue;
       }
-      records.push_back({size, entry.path().string()});
+      records.push_back({size, entry.path().string()});//adds the records from the vector established prior
     }
-  cout << endl << "Files collected from dataset: " << records.size() << endl;
+  cout << endl << "Files collected from dataset: " << records.size() << endl;//shows the # number of collected files
 
-  double Isabelle_Btree_totalMS = 0;
-  double Gabriel_hash_totalMS = 0;
+  double Isabelle_Btree_totalMS = 0;//B tree insertion runtimes
+  double Gabriel_hash_totalMS = 0;  //hash map insertion runtimes
 
-  const int trials = 10;
+  const int trials = 10; // benchmark repetitions
 
-  for (int run = 1; run <= trials; run++) {
+  for (int run = 1; run <= trials; run++) {//loops 10x
     Btree_draft bt;
-    auto BtreeBeginning = chrono::steady_clock::now();
+    auto BtreeBeginning = chrono::steady_clock::now();//  starts the time
 
-    for (const auto& file : records) {
+    for (const auto& file : records) {//inserting the records in Btree
       bt.insert(file.size_of_file, file.path_of_file);
     }
-    auto BtreeEnding = chrono::steady_clock::now();
+    auto BtreeEnding = chrono::steady_clock::now();//immediately captures the time when all insertions are done
 
-    double BtreeMS = chrono::duration<double, milli> (BtreeEnding - BtreeBeginning).count();
+    double BtreeMS = chrono::duration<double, milli> (BtreeEnding - BtreeBeginning).count();  //  converts to milliseconds and calculates the elapsed duration
 
-    Isabelle_Btree_totalMS += BtreeMS;
+    Isabelle_Btree_totalMS += BtreeMS; //running total iteration
 
-    unordered_map<uintmax_t, vector<string>> groups_of_hashes;
+    unordered_map<uintmax_t, vector<string>> groups_of_hashes; //starts the same process but with hash map implementation
 
     auto hashBeginning = chrono::steady_clock::now();
     
-    for (const auto& file : records) {
+    for (const auto& file : records) {// faster than the Btree's insertion
       groups_of_hashes[file.size_of_file].push_back(file.path_of_file);
     }
     auto hashEnding = chrono::steady_clock::now();
@@ -75,32 +75,33 @@ int main() {
 
     Gabriel_hash_totalMS += HashMS;
 
-    bool valid = bt.validator();
-    bool matchingGroups = true;
+    bool valid = bt.validator();//calls validator
+    bool matchingGroups = true;  //inital grouping comparison
 
-    if (groups_of_hashes.empty() && !records.empty()) {
+    if (groups_of_hashes.empty() && !records.empty()) {// in the case of an empty hash map
       matchingGroups = false;
     }
 
-    for (const auto& [size, paths] : groups_of_hashes) {
-      vector<string> btreePaths = bt.search(size);
-      vector<string> expectedPaths = paths;
-
+    for (const auto& [size, paths] : groups_of_hashes) { //comparision between groups
+      vector<string> btreePaths = bt.search(size); //searching the btree
+      vector<string> expectedPaths = paths;// copy hash map's paths
+//both vectorsget sorted
       sort(btreePaths.begin(), btreePaths.end());
       sort(expectedPaths.begin(), expectedPaths.end());
-
+//both are compared
       if (btreePaths != expectedPaths) {
         matchingGroups = false;
         break;
       }
     }
+	  ///visual of trial results
     cout << endl << "Trial " << run << endl;
     cout << "B-tree insertion: " << BtreeMS << "ms" << endl;
     cout << "Hashmap insertion: " << HashMS << "ms" << endl;    
     cout << "Btree valid: " << valid << endl;
     cout << "Groups match: " << matchingGroups <<endl;
 
-    if (!valid || !matchingGroups) {
+    if (!valid || !matchingGroups) {// stops everthing in the case correctness fail
       cerr << "Benchmark correctness check failed." <<endl;
       return 1;
     }
