@@ -237,10 +237,10 @@ bool Btree_draft::Nodevalidation(const node* currentNode, const std::uintmax_t* 
         const std::uintmax_t* childUpper = (i == keyCount) ? upperBound : &currentNode->keys[i];
 
         if (!Nodevalidation(currentNode->children[i].get(),childLower, childUpper, depth+1, leafDepth, false)) {
-            return false;
+            return false; //prints 0 if at least one check was failed
         }
     }
-    return true;
+    return true;//prints 1 if everything passes
 }
 
 bool Btree_draft::validator() const {//the  public function that calls the above helper for the overal test of validation
