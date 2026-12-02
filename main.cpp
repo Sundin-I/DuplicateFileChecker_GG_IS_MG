@@ -25,28 +25,28 @@ int main(){
         return 1;
     }
 
-	Btree_draft bt;
+	Btree_draft bt;//starting btrree
 
-	size_t totalFiles = 0;
-	size_t skippedFiles = 0;
-	vector<File> allFiles;
+	size_t totalFiles = 0;//successfully proccessed files
+	size_t skippedFiles = 0;// files that were skipped thanks to a filesize error
+	vector<File> allFiles;//File objects storage
 	allFiles.reserve(1000000); // Reserving space for 1 mil files to reduce reallocations
 
 	unordered_map<string, vector<File*>> fileGroups;
 	unordered_map<string, size_t> extensionFrequency;
 
-	try {
+	try {//for finally scanning the dataset after passing the validator
 		cout << "Beginning dataset scan..." << endl;
 
-		for (const auto& entry : fs::directory_iterator(dataset_path)) {
-			if (!entry.is_regular_file()) {
+		for (const auto& entry : fs::directory_iterator(dataset_path)) {  
+			if (!entry.is_regular_file()) {  //ignores directories along with any irregular files
 				continue;
 			}
 			error_code ec;
-			uintmax_t fileSize = fs::file_size(entry.path(), ec);
+			uintmax_t fileSize = fs::file_size(entry.path(), ec);// for gaining file sizes
 
 			if (ec) {
-				skippedFiles++;
+				skippedFiles++;//skipped file counter in the case of an error 
 				continue;
 			}
 
